@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://dtek082f3tlq5"]
+
+[ext_resource type="Script" uid="uid://cyxutwvqrcr1f" path="res://Scripts/respawner.gd" id="1_lqv5s"]
+[ext_resource type="PackedScene" uid="uid://34vh7ha4fii8" path="res://Objects/enemy.tscn" id="2_3nj6v"]
+
+[node name="Respawner" type="Node3D"]
+script = ExtResource("1_lqv5s")
+enemy = ExtResource("2_3nj6v")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
